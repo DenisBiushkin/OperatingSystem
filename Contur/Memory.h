@@ -6,6 +6,9 @@
 
 using namespace std;
 
+//Хуй на блюде RAM
+//Откуда будем читать инструкции
+//Block это строка в памяти с инструкцией(че нам ваще делать)
 class Memory
 {
 private:
@@ -21,6 +24,7 @@ private:
 		heap[addr].setOperand(0);
 	}
 public:
+    //собственно сколько инструкций мы можем выполнить поди
 	Memory(int SIZE_OF_MEMORY_IN_BLOCKS)
 	{
 		currBlock = 0;
@@ -33,6 +37,9 @@ public:
 	{
 		currBlock = addr;
 	}
+
+	//ежу понятно что делаем инструкцию для выполения процессором
+	//команда и операнды
 
 	// применяется при считывании инструкций из файла 
 	void setCmd(int cmd, int op1, int op2)
@@ -91,8 +98,9 @@ public:
 	{
 		return SIZE_OF_MEMORY_IN_BLOCKS;
 	}
-	// можно посмотреть содержимое памяти 
 
+
+	// можно посмотреть содержимое памяти 
 	void debugHeap()
 	{
 		for (int i = 0; i < SIZE_OF_MEMORY_IN_BLOCKS; i++)

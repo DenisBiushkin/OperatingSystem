@@ -70,6 +70,7 @@ class CPU
 		LAN *lan;
 		Device *dev;
 
+
 		// функции алгоритма CPU
 		// выборка инструкции по состоянию PC
 		Block* fetch(SysReg *sysreg) 
