@@ -13,8 +13,9 @@
 using namespace std;
 
 /* управляет ресурсами, изменяет состояние процессов */
-class Dispatcher
-{
+class Dispatcher{
+private:
+
 public:
 	Dispatcher(int SIZE_OF_VIRTUAL_MEMORY_IN_IMAGES, Scheduler *scheduler, MMU *mmu)
 	{

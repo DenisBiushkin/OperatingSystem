@@ -56,13 +56,13 @@ class CPU
 			int regNum = block->getNregister(); // Номер регистра-аргумента (r1, r2...)
 
 			if (cmd == 1) { // P1: Запись в F1
-				lan->writeF1(sysreg->getState((Name)regNum));
+			//	lan->writeF1(sysreg->getState((Name)regNum));
 			}
 			else if (cmd == 2) { // P2: Чтение из F1
-				sysreg->setState((Name)regNum, lan->readF1());
+				///sysreg->setState((Name)regNum, lan->readF1());
 			}
 			else if (cmd == 3) { // P2: Запись в F2
-				lan->writeF2(sysreg->getState((Name)regNum));
+				//lan->writeF2(sysreg->getState((Name)regNum));
 			}
 
 			// Сдвигаем PC на следующую команду
