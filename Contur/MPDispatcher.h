@@ -27,6 +27,7 @@ public:
 			this->vaStatus[i] = true; /* процессор свободен, false - занят */
 		}
 	}
+
 	/* сформировать задание, замещение scheduleprocess класса Dispatcher */
 	void scheduleProcess(MMU* mmu, bool priority)
 	{

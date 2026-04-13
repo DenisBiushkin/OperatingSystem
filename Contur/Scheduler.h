@@ -17,8 +17,8 @@ using namespace stdext; // for hash_map
 
 /* Задание для выполнения процессором CPU программ в многозадачном режиме */
 
-class Job
-{
+class Job{
+
 private:
 	int addr;// начальный адресе выполнения программы 
 	int id; // идентификатор процесса
@@ -151,15 +151,24 @@ public:
 		ProcessImage * processImage = NULL;
 
 		//установить PC для процессов 
+		//PC(Program Counter) — это «счетчик команд»(в архитектуре x86 это регистр EIP / RIP).
+		//адрес команды
 		for (int i = 0; i < MAX_PROCESS; i++)
 		{
 			/* -1 задание отсутствует, т.е. реальных процессов меньше, чем MAX_PROCESS */
+			//есть ли вообще задача по э
 			if (job[i].getAddr() != -1)
-			{
+			{//задача не пустая
+				/*В продвинутых лабах(где есть VirtualMemory и MMU) данные процесса хранятся в ProcessImage.
+
+					В простых лабах(№1 и №2) образа процесса еще нет, мы работаем с «голым» кодом в памяти.*/
+				
 				processImage = job[i].getProcessImage();
 
 				if (processImage == NULL)
+					//работает напрямую с регистрами
 				{ /* задание без ProcessImage, lab 1, 2 */
+
 					sysreg[job[i].getId()].setState(PC, job[i].getAddr());
 				}
 				// начало программы в памяти
@@ -170,6 +179,8 @@ public:
 		{
 			// увеличить счетчик времени на цикл CPU
 			Timer::Tick();
+
+			//пробегаем по всем процессам
 			for (int i = 0; i < MAX_PROCESS; i++)
 			{
 				// -1 задание отсутствует 
@@ -184,33 +195,42 @@ public:
 						cout << "Process number " << job[i].getId();
 						interrupt = cpu->exeInstr(job[i].getAddr(), &sysreg[job[i].getId()]);
 					}
-					else if (processImage != NULL)
-					{/* задание c ProcessImage */
+					else if (processImage != NULL){
+						
+						/* задание c ProcessImage */
 					 // -1 по умолчанию 
 						if (processImage->getTbegin() < 0)
 							processImage->setTbegin(Timer::getTime());
 
 						int AddrPC = processImage->getSysReg()->getState(PC);
 
+						//выполнение инструкции процессором
+						//результат прерывание
 						interrupt = cpu->exeInstr(AddrPC, &sysreg[job[i].getId()]);
 
 						// увеличить Texe 
+						//Счетчик времени выполнения процесса
 						processImage->setTexec(processImage->getTexec() + 1); // время выполнения 
 
-																			  /* метод RR только если установлена квота. По умолчанию -1. То же, если установлен массив приоритетов с квотой DP */
-						if (processImage->getTimeSlice() > 0)
-						{
+						/* метод RR только если установлена квота. По умолчанию -1. То же, если установлен массив приоритетов с квотой DP */
+						//RR(Round Robin)  Многозадачность и вытеснение
+						if (processImage->getTimeSlice() > 0){
+
+
+							//если квота сфидела 
 							// время выполнения процесса соответствует квоте 
 							if (processImage->getTexec() % processImage->getTimeSlice() == 0)
 							{
 								// 1. убрать процесс из задания 
 								job[i].setDone(false);
-								// 2. вытеснить процесс 
+								// 2. вытеснить процесс
+								// ядро сохраняет состояние процесса и, возможно, убирает его из памяти (swapOut), чтобы дать поработать другим.
 								preemptive(processImage, mmu);
 							}
 						}
 
-						/* выполнение вытеснения процесса по установленным параметрам, каждому параметру соответствует метод, если несколько параметров, то первый в векторе SRT,HRRN */
+						/* выполнение вытеснения процесса по установленным параметрам, каждому параметру соответствует метод,
+						если несколько параметров, то первый в векторе SRT,HRRN */
 						paramPreemptive(processImage, mmu);
 					}
 

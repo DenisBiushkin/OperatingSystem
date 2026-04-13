@@ -61,7 +61,9 @@ public:
 	virtual int getRealAddr() { return this->memory->getAddrFreeBlock(); }
 
 	// установить адрес размещения программы в памяти 
-	virtual void setAlloc(int addr) { memory->setAddrBlock(addr); }
+	virtual void setAlloc(int addr) { 
+		memory->setAddrBlock(addr); 
+	}
 
 	// показать выполнение swapIn
 	virtual void Debug(HANDLE * handle) {

@@ -30,22 +30,45 @@ class CPU
 		// прерывание
 		interrupt = decode(block, sysreg);
 		
-		switch (interrupt) 
+		switch (interrupt)
 		{
-			case OK:  // изменить PC 
-				sysreg->setState(PC, memory->getNextAddr(sysreg->getState(PC)));
-				break;
-			case Exit: cout << "Exit" << endl;
-				return Exit;
-			case Dev: // обращение к устройству печати 
-				dev->printData(sysreg->getState((Name)block->getNregister()));
-				// изменить PC 
-				sysreg->setState(PC, memory->getNextAddr(sysreg->getState(PC)));
-				break;
-			case Lan: // обращение к устройству сети 
-				lan->sendData(sysreg->getState((Name)block->getNregister())); // изменить PC 
-				sysreg->setState(PC, memory->getNextAddr(sysreg->getState(PC)));
-				break;
+		case OK:  // изменить PC 
+
+			sysreg->setState(PC, memory->getNextAddr(sysreg->getState(PC)));
+
+			break;
+		case Exit: cout << "Exit" << endl;
+			return Exit;
+		case Dev: // обращение к устройству печати 
+			dev->printData(sysreg->getState((Name)block->getNregister()));
+			// изменить PC 
+			sysreg->setState(PC, memory->getNextAddr(sysreg->getState(PC)));
+			break;
+
+			//здесь должна быть суета
+		case Lan: {
+			// обращение к устройству сети 
+			//lan->sendData(sysreg->getState((Name)block->getNregister())); // изменить PC 
+
+			//sysreg->setState(PC, memory->getNextAddr(sysreg->getState(PC)));
+			// Логика по Схеме 13:
+			int cmd = sysreg->getState(r5); // Смотрим команду в r5
+			int regNum = block->getNregister(); // Номер регистра-аргумента (r1, r2...)
+
+			if (cmd == 1) { // P1: Запись в F1
+				lan->writeF1(sysreg->getState((Name)regNum));
+			}
+			else if (cmd == 2) { // P2: Чтение из F1
+				sysreg->setState((Name)regNum, lan->readF1());
+			}
+			else if (cmd == 3) { // P2: Запись в F2
+				lan->writeF2(sysreg->getState((Name)regNum));
+			}
+
+			// Сдвигаем PC на следующую команду
+			sysreg->setState(PC, memory->getNextAddr(sysreg->getState(PC)));
+			break;
+		}
 			default: 
 				return interrupt;
 		}

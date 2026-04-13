@@ -1,0 +1,14 @@
+﻿  Contur.cpp
+C:\Contur 2022\Contur 2022\Contur\Contur.cpp(45,10): warning C4101: handle_1: неиспользованная локальная переменная
+  (compiling source file '/Contur.cpp')
+  
+C:\Contur 2022\Contur 2022\Contur\Contur.cpp(45,21): warning C4101: handle_2: неиспользованная локальная переменная
+  (compiling source file '/Contur.cpp')
+  
+C:\Contur 2022\Contur 2022\Contur\Contur.cpp(44,8): warning C4101: code: неиспользованная локальная переменная
+  (compiling source file '/Contur.cpp')
+  
+C:\Contur 2022\Contur 2022\Contur\Contur.cpp(44,15): warning C4101: code_1: неиспользованная локальная переменная
+  (compiling source file '/Contur.cpp')
+  
+  Contur.vcxproj -> C:\Contur 2022\Contur 2022\x64\Debug\Contur.exe
