@@ -83,7 +83,7 @@
               "RelativeDocumentMoniker": "Contur\\Contur.cpp",
               "ToolTip": "C:\\Contur 2022\\Contur 2022\\Contur\\Contur.cpp",
               "RelativeToolTip": "Contur\\Contur.cpp",
-              "ViewState": "AgIAAPIAAAAAAAAAAAAqwBEBAAAEAAAAAAAAAA==",
+              "ViewState": "AgIAANwAAAAAAAAAAAAAAOcAAAA0AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2026-02-09T16:14:58.677Z",
               "IsPinned": true,
@@ -123,8 +123,7 @@
               "RelativeToolTip": "Contur\\CPU.h",
               "ViewState": "AgIAADYAAAAAAAAAAAAAABYAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-03-15T20:19:00.86Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-15T20:19:00.86Z"
             },
             {
               "$type": "Document",
@@ -136,8 +135,7 @@
               "RelativeToolTip": "Contur\\Scheduler.h",
               "ViewState": "AgIAAJYAAAAAAAAAAAAAAHYAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-03-16T23:07:46.43Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-16T23:07:46.43Z"
             },
             {
               "$type": "Document",
@@ -185,8 +183,7 @@
               "RelativeToolTip": "Contur\\Dispatcher.h",
               "ViewState": "AgIAABIAAAAAAAAAAAAAABkAAAACAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-03-16T23:24:31.979Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-16T23:24:31.979Z"
             },
             {
               "$type": "Document",
