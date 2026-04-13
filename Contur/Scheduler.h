@@ -83,6 +83,13 @@ private:
 	SysReg *sysreg;
 	int sliceCPU;
 
+	// Очереди состояний согласно Схеме 13
+	//queue<ProcessImage*> newQueue;
+	//queue<ProcessImage*> readyQueue;
+	//queue<ProcessImage*> runningQueue;
+	//queue<ProcessImage*> blockedQueue; // Очередь блокированных (NEW [Scheme 13])
+	//queue<ProcessImage*> exitQueue;
+
 	/* очереди процессов в соответствии с их состояниями The queue class supports a first-in, first-service (FIFS, FIFO) method */
 	queue <Process*> processQueue[NUMBER_OF_STATE];
 	Statistic * statistic;

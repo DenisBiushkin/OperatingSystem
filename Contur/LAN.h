@@ -15,29 +15,32 @@ using namespace std;
 //protected:
 //};
 
-class LAN {
+class LAN
+{
 public:
-    int F1, F2; // Наши "файлы" со схемы 13
-    LAN() : F1(0), F2(0) {}
+	LAN() {
+		this->lanInput = new int[2];
+		this->lanInput[0] = -1;
+		this->lanInput[1] = 5;
+	}
 
-    // P1 пишет в F1
-    void writeF1(int data) {
-        F1 = data;
-        cout << "[LAN] P1 writed in F1 value: " << F1 << endl;
-    }
-
-    // P2 читает из F1 и пишет в F2
-    int readF1() {
-        cout << "[LAN] P2 readed from F1 value: " << F1 << endl;
-        return F1;
-    }
-
-    void writeF2(int data) {
-        F2 = data;
-        cout << "[LAN] P2 writed result in F2: " << F2 << endl;
-    }
-    	void sendData(int data)
+	void sendData(int data)
 	{
 		cout << "LAN send: data = " << data << endl;
 	}
+
+	void sendData(int data, int port)
+	{
+		cout << "LAN " << port << " send: data = " << data << endl;
+	}
+
+	int recvData(int port)
+	{
+		cout << "LAN " << port << " recv: data = " << this->lanInput[port] << endl;
+		return this->lanInput[port];
+	}
+
+private:
+	int* lanInput;
+protected:
 };
